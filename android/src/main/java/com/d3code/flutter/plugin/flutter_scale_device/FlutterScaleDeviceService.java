@@ -82,8 +82,8 @@ public class FlutterScaleDeviceService implements MethodChannel.MethodCallHandle
     stopListen();
     if (this.device == null || this.device.trim().length() == 0) {
       callback(
-          "error",
-          Map.<String, String>of("msg", "You must execute the selectDevice method first."));
+              "error",
+              Map.<String, String>of("msg", "You must execute the selectDevice method first."));
     }
     try {
       this.mSerialPort = SerialportUtil.getSerialPort(this.device);
@@ -105,33 +105,34 @@ public class FlutterScaleDeviceService implements MethodChannel.MethodCallHandle
     if (mReadThread != null) {
     } else {
       mReadThread =
-          new Thread(
-              new Runnable() {
-                @Override
-                public void run() {
-                  while (mWorking) {
-                    int size;
-                    try {
-                      byte[] buffer = new byte[512];
-                      if (mInputStream == null) {
-                        return;
-                      }
-                      size = mInputStream.read(buffer);
-                      if (size > 0) {
-                        getport(buffer, size);
-                      }
-                      try {
-                        Thread.sleep(50);
-                      } catch (InterruptedException e) {
-                        e.printStackTrace();
-                      }
-                    } catch (IOException e) {
-                      e.printStackTrace();
-                      return;
-                    }
-                  }
-                }
-              });
+              new Thread(
+                      new Runnable() {
+                        @Override
+                        public void run() {
+                          while (mWorking) {
+                            int size;
+                            try {
+                              byte[] buffer = new byte[512];
+                              if (mInputStream == null) {
+                                return;
+                              }
+                              size = mInputStream.read(buffer);
+                              if (size > 0) {
+                                getport(buffer, size);
+                              }
+                              try {
+                                Thread.sleep(50);
+                              } catch (InterruptedException e) {
+                                Thread.currentThread().interrupt();
+                                e.printStackTrace();
+                              }
+                            } catch (IOException e) {
+                              e.printStackTrace();
+                              return;
+                            }
+                          }
+                        }
+                      });
       mReadThread.start();
     }
   }
@@ -144,54 +145,54 @@ public class FlutterScaleDeviceService implements MethodChannel.MethodCallHandle
       if (result.indexOf("+") < result.indexOf("kg")) {
         finalStr = str;
         mainHandler.post(
-            () -> {
-              // 更新UI
-              if (finalStr.indexOf("kg") > 4) {
-                if (StringUtils.isNumber1(
-                    finalStr.substring(1, finalStr.indexOf("kg")).replace("$", ""))) {
-                  callback(
-                      "weight",
-                      Double.parseDouble(
-                          finalStr.substring(1, finalStr.indexOf("kg")).replace("$", "")));
-                }
-              }
-            });
+                () -> {
+                  // 更新UI
+                  if (finalStr.indexOf("kg") > 4) {
+                    if (StringUtils.isNumber1(
+                            finalStr.substring(1, finalStr.indexOf("kg")).replace("$", ""))) {
+                      callback(
+                              "weight",
+                              Double.parseDouble(
+                                      finalStr.substring(1, finalStr.indexOf("kg")).replace("$", "")));
+                    }
+                  }
+                });
       }
     } else if (StringUtils.isNumber1(result)) {
       if (result.trim().length() == 5 || result.trim().length() == 4) {
         mainHandler.post(
-            () -> {
-              double weight = 0;
-              weight = Double.parseDouble(result.trim()) / 1000;
-              callback("weight", weight);
-            });
+                () -> {
+                  double weight = 0;
+                  weight = Double.parseDouble(result.trim()) / 1000;
+                  callback("weight", weight);
+                });
       }
     } else if (StringUtils.isstable(result)) {
       final String[] all = result.trim().split(" ");
       mainHandler.post(
-          () -> {
-            double weight = 0;
-            if (StringUtils.isNumber1(all[0])) {
-              weight = Double.parseDouble(all[0]) / 1000;
-            } else {
-              weight = -1;
-            }
-            String alls = all[1];
-            if (!StringUtils.isNumber1(alls)) {
-              return;
-            }
-            callback("weight", weight);
-          });
+              () -> {
+                double weight = 0;
+                if (StringUtils.isNumber1(all[0])) {
+                  weight = Double.parseDouble(all[0]) / 1000;
+                } else {
+                  weight = -1;
+                }
+                String alls = all[1];
+                if (!StringUtils.isNumber1(alls)) {
+                  return;
+                }
+                callback("weight", weight);
+              });
     } else if (result.indexOf("S") == -1 && result.indexOf("kgc") != -1) {
       str = result.substring(result.indexOf("S"));
       final String finalStr1 = str;
       mainHandler.post(
-          () -> {
-            callback(
-                "weight",
-                Double.parseDouble(
-                    finalStr1.substring(1, finalStr1.indexOf("kgc")).replace("$", "")));
-          });
+              () -> {
+                callback(
+                        "weight",
+                        Double.parseDouble(
+                                finalStr1.substring(1, finalStr1.indexOf("kgc")).replace("$", "")));
+              });
     }
   }
 
