@@ -41,9 +41,9 @@ public class StringUtils {
             .compile("(00[0-9])\\d{3}");
     private final static Pattern isIp=Pattern
             .compile("^(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|[1-9])\\."
-                            +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)\\."
-                            +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)\\."
-                            +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$");
+                    +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)\\."
+                    +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)\\."
+                    +"(1\\d{2}|2[0-4]\\d|25[0-5]|[1-9]\\d|\\d)$");
 
     private final static Pattern port1=Pattern
             .compile("(\\+).*?.(.)(.)(.)(\\.)(.)(.)(.)(.)(k)(g)");
@@ -341,7 +341,7 @@ public class StringUtils {
      */
     public static boolean isstable(String str){
         final String[] all=str.trim().split(" ");
-       ;
+        ;
         if(str.trim().lastIndexOf(" ")==-1&&!StringUtils.isNumber1(all[0]))
             return false;
         else
@@ -387,30 +387,30 @@ public class StringUtils {
      * MD5加密
      */
     public static String md5(String string) {
-            try {
-                MessageDigest digest = MessageDigest.getInstance("MD5");
-                byte[] bytes = digest.digest(string.getBytes());
-                StringBuilder sb = new StringBuilder();
-                for (byte b : bytes) {
-                    int c = b & 0xff; //负数转换成正数
-                    String result = Integer.toHexString(c); //把十进制的数转换成十六进制的书
-                    if(result.length()<2){
-                        sb.append(0); //让十六进制全部都是两位数
-                    }
-                    sb.append(result);
+        try {
+            MessageDigest digest = MessageDigest.getInstance("MD5");
+            byte[] bytes = digest.digest(string.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) {
+                int c = b & 0xff; //负数转换成正数
+                String result = Integer.toHexString(c); //把十进制的数转换成十六进制的书
+                if(result.length()<2){
+                    sb.append(0); //让十六进制全部都是两位数
                 }
-                return sb.toString(); //返回加密后的密文
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                return "";
+                sb.append(result);
             }
+            return sb.toString(); //返回加密后的密文
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return "";
+        }
     }
 
     /**
      * MD5加密
      */
     public static String md5str(String string) {
-                byte[] hash;
+        byte[] hash;
         try {
             hash = MessageDigest.getInstance("MD5").digest(
                     string.getBytes("UTF-8"));

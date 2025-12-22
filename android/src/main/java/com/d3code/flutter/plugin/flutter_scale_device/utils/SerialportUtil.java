@@ -24,7 +24,7 @@ public class SerialportUtil {
     //获取电子秤端口的数据
     public static SerialPort getSerialPort(String path) throws SecurityException, IOException, InvalidParameterException {
         if (mSerialPort == null) {
-			/* Read serial port parameters */
+            /* Read serial port parameters */
 //            String path ;
 //                if (SaveUtils.getString("SerialPort")!=null&&!SaveUtils.getString("SerialPort").equals("")){
 //                    path="/dev/"+SaveUtils.getString("SerialPort");
@@ -32,12 +32,12 @@ public class SerialportUtil {
 //                        path = "/dev/ttyS1";
 //                }
             int baudrate = 9600;
-			/* Check parameters */
+            /* Check parameters */
             if ( (path.length() == 0) || (baudrate == -1)) {
                 throw new InvalidParameterException();
             }
-			/* Open the serial port */
-			try {
+            /* Open the serial port */
+            try {
                 mSerialPort = new SerialPort(new File(path), baudrate, 0);
             }catch (Exception e) {
                 e.printStackTrace();
@@ -72,14 +72,14 @@ public class SerialportUtil {
 //                baud=Integer.parseInt(SaveUtils.getString("Baud_rate"));
 //            }
 
-            SerialPortOperaion mSerialPortOperaion = new SerialPortOperaion(null,
-                    new SerialParam(baud,path,0));
+        SerialPortOperaion mSerialPortOperaion = new SerialPortOperaion(null,
+                new SerialParam(baud,path,0));
 //                    new SerialParam(2400,"/dev/ttyS3",0));
-            try {
-                mSerialPortOperaion.StartSerial();
-            }catch (Exception e) {
-            }
-            return mSerialPortOperaion;
+        try {
+            mSerialPortOperaion.StartSerial();
+        }catch (Exception e) {
+        }
+        return mSerialPortOperaion;
     }
 
 
